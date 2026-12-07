@@ -504,8 +504,15 @@ function App() {
                   {cart.map((book, index) => (
                     <div className="cart-item" key={`${book.id}-${index}`}>
                       <div className="cart-book-cover">
-                        <img src={book.image} alt={book.title} />
-                      </div>
+  <img
+    src={book.image}
+    alt={book.title}
+    onError={(event) => {
+      console.log('Gambar gagal dimuat:', book.image)
+      event.currentTarget.style.display = 'none'
+    }}
+  />
+</div>
 
                       <div className="cart-item-info">
                         <h3>{book.title}</h3>
@@ -837,7 +844,7 @@ function App() {
             <p>Temukan buku favoritmu, mulai cerita baru.</p>
           </div>
 
-          <p>© 2026 BookMatch. Proyek simulasi e-commerce.</p>
+         
         </div>
       </footer>
 

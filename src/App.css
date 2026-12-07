@@ -561,9 +561,17 @@ button {
 }
 
 .cart-book-cover img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .cart-book-cover {
+    width: 58px;
+    height: 78px;
+  }
 }
 
 .cart-item-info {
