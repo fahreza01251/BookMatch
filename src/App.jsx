@@ -2,13 +2,14 @@
 import { useState } from 'react'
 import './App.css'
 
+
 const books = [
   {
     id: 1,
     title: 'Atomic Habits',
     author: 'James Clear',
     price: 'Rp85.000',
-    image: '/images/atomic-habits.jpg',
+    image: `${import.meta.env.BASE_URL}images/atomic-habits.jpg`,
     category: 'Pengembangan Diri',
     description:
       'Buku tentang cara membangun kebiasaan kecil yang dapat membawa perubahan besar dalam kehidupan.',
@@ -18,7 +19,7 @@ const books = [
     title: 'The Psychology of Money',
     author: 'Morgan Housel',
     price: 'Rp80.000',
-    image: '/images/psychology-of-money.jpg',
+    image: `${import.meta.env.BASE_URL}images/psychology-of-money.jpg`,
     category: 'Keuangan',
     description:
       'Pelajari bagaimana cara berpikir dan berperilaku terhadap uang untuk mencapai kehidupan finansial yang lebih baik.',
@@ -28,7 +29,7 @@ const books = [
     title: 'Laut Bercerita',
     author: 'Leila S. Chudori',
     price: 'Rp75.000',
-    image: '/images/laut-bercerita.jpg',
+    image: `${import.meta.env.BASE_URL}images/laut-bercerita.jpg`,
     category: 'Fiksi',
     description:
       'Novel yang menceritakan perjuangan, persahabatan, kehilangan, dan sejarah melalui kisah yang menyentuh.',
@@ -38,12 +39,13 @@ const books = [
     title: 'Clean Code',
     author: 'Robert C. Martin',
     price: 'Rp95.000',
-    image: '/images/clean-code.jpg',
+    image: `${import.meta.env.BASE_URL}images/clean-code.jpg`,
     category: 'Teknologi',
     description:
       'Panduan menulis kode program yang bersih, mudah dibaca, dan mudah dipelihara.',
   },
 ]
+
 
 function getBookPrice(price) {
   return Number(String(price).replace(/[^\d]/g, ''))
