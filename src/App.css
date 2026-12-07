@@ -291,6 +291,7 @@ button {
   font-size: 14px;
 }
 
+/* BOOK GRID */
 .book-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -311,51 +312,26 @@ button {
   box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
 }
 
+/* GAMBAR SAMPUL BUKU */
 .book-cover {
   height: 245px;
   margin: 15px;
+  padding: 0;
   border-radius: 8px;
-  padding: 22px 18px;
+  overflow: hidden;
+  background: #f8fafc;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
-  color: white;
-  box-shadow: inset 5px 0 0 rgba(0, 0, 0, 0.12);
+  box-shadow: none;
 }
 
-.cover-green {
-  background: linear-gradient(145deg, #166534, #4ade80);
-}
-
-.cover-blue {
-  background: linear-gradient(145deg, #1e3a8a, #60a5fa);
-}
-
-.cover-red {
-  background: linear-gradient(145deg, #991b1b, #f87171);
-}
-
-.cover-dark {
-  background: linear-gradient(145deg, #111827, #475569);
-}
-
-.book-cover h3 {
-  font-size: 23px;
-  line-height: 1.3;
-  font-weight: 800;
-  max-width: 190px;
-}
-
-.book-cover p {
-  font-size: 12px;
-}
-
-.cover-category {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 700;
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .wishlist-button {
@@ -370,6 +346,7 @@ button {
   color: #64748b;
   font-size: 21px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 2;
 }
 
 .wishlist-button.active {
@@ -475,7 +452,7 @@ button {
   color: #64748b;
 }
 
-/* DETAIL */
+/* DETAIL BUKU */
 .detail-layout {
   display: grid;
   grid-template-columns: 340px 1fr;
@@ -486,11 +463,19 @@ button {
 .detail-cover {
   height: 430px;
   margin: 0;
-  padding: 35px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
-.detail-cover h2 {
-  font-size: 32px;
+.detail-cover img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 .detail-information h1 {
@@ -565,17 +550,20 @@ button {
 
 .cart-book-cover {
   width: 75px;
-  height: 95px;
+  height: 100px;
   flex-shrink: 0;
   border-radius: 6px;
-  padding: 10px;
-  color: white;
-  font-size: 11px;
-  font-weight: 700;
+  background: #f8fafc;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
+}
+
+.cart-book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .cart-item-info {
@@ -929,6 +917,21 @@ button {
   font-size: 13px;
 }
 
+.order-product-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-product-info img {
+  width: 48px;
+  height: 65px;
+  object-fit: contain;
+  background: #f8fafc;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
 .order-product p {
   color: #94a3b8;
   font-size: 12px;
@@ -1124,11 +1127,6 @@ button {
   .book-cover {
     height: 190px;
     margin: 9px;
-    padding: 14px;
-  }
-
-  .book-cover h3 {
-    font-size: 18px;
   }
 
   .book-info {
@@ -1166,6 +1164,7 @@ button {
   .detail-cover {
     max-width: 300px;
     width: 100%;
+    height: 380px;
     margin: auto;
   }
 

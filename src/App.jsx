@@ -8,7 +8,7 @@ const books = [
     title: 'Atomic Habits',
     author: 'James Clear',
     price: 'Rp85.000',
-    cover: 'cover-green',
+    image: '/images/atomic-habits.jpg',
     category: 'Pengembangan Diri',
     description:
       'Buku tentang cara membangun kebiasaan kecil yang dapat membawa perubahan besar dalam kehidupan.',
@@ -18,7 +18,7 @@ const books = [
     title: 'The Psychology of Money',
     author: 'Morgan Housel',
     price: 'Rp80.000',
-    cover: 'cover-blue',
+    image: '/images/psychology-of-money.jpg',
     category: 'Keuangan',
     description:
       'Pelajari bagaimana cara berpikir dan berperilaku terhadap uang untuk mencapai kehidupan finansial yang lebih baik.',
@@ -28,7 +28,7 @@ const books = [
     title: 'Laut Bercerita',
     author: 'Leila S. Chudori',
     price: 'Rp75.000',
-    cover: 'cover-red',
+    image: '/images/laut-bercerita.jpg',
     category: 'Fiksi',
     description:
       'Novel yang menceritakan perjuangan, persahabatan, kehilangan, dan sejarah melalui kisah yang menyentuh.',
@@ -38,7 +38,7 @@ const books = [
     title: 'Clean Code',
     author: 'Robert C. Martin',
     price: 'Rp95.000',
-    cover: 'cover-dark',
+    image: '/images/clean-code.jpg',
     category: 'Teknologi',
     description:
       'Panduan menulis kode program yang bersih, mudah dibaca, dan mudah dipelihara.',
@@ -198,12 +198,21 @@ function App() {
     return (
       <article className="book-card" key={book.id}>
         <div
-          className={`book-cover ${book.cover}`}
+          className="book-cover"
           onClick={() => openBook(book)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') openBook(book)
+          }}
         >
-          <span className="cover-category">{book.category}</span>
-          <h3>{book.title}</h3>
-          <p>{book.author}</p>
+          <img
+            src={book.image}
+            alt={`Sampul ${book.title}`}
+            onError={(event) => {
+              event.currentTarget.style.visibility = 'hidden'
+            }}
+          />
         </div>
 
         <button
@@ -397,20 +406,16 @@ function App() {
         {/* DETAIL BUKU */}
         {activePage === 'detail' && selectedBook && (
           <section className="content-section page-section">
-            <button
-              className="back-button"
-              onClick={openCatalog}
-            >
+            <button className="back-button" onClick={openCatalog}>
               ← Kembali ke Katalog
             </button>
 
             <div className="detail-layout">
-              <div className={`detail-cover book-cover ${selectedBook.cover}`}>
-                <span className="cover-category">
-                  {selectedBook.category}
-                </span>
-                <h2>{selectedBook.title}</h2>
-                <p>{selectedBook.author}</p>
+              <div className="detail-cover">
+                <img
+                  src={selectedBook.image}
+                  alt={`Sampul ${selectedBook.title}`}
+                />
               </div>
 
               <div className="detail-information">
@@ -466,10 +471,7 @@ function App() {
               <div className="empty-state">
                 <h2>Wishlist Masih Kosong</h2>
                 <p>Simpan buku favoritmu agar mudah ditemukan.</p>
-                <button
-                  className="primary-button"
-                  onClick={openCatalog}
-                >
+                <button className="primary-button" onClick={openCatalog}>
                   Cari Buku
                 </button>
               </div>
@@ -490,10 +492,7 @@ function App() {
               <div className="empty-state">
                 <h2>Keranjang Kamu Kosong</h2>
                 <p>Yuk, temukan buku menarik di katalog BookMatch.</p>
-                <button
-                  className="primary-button"
-                  onClick={openCatalog}
-                >
+                <button className="primary-button" onClick={openCatalog}>
                   Mulai Belanja
                 </button>
               </div>
@@ -502,8 +501,8 @@ function App() {
                 <div className="cart-items">
                   {cart.map((book, index) => (
                     <div className="cart-item" key={`${book.id}-${index}`}>
-                      <div className={`cart-book-cover ${book.cover}`}>
-                        {book.title}
+                      <div className="cart-book-cover">
+                        <img src={book.image} alt={book.title} />
                       </div>
 
                       <div className="cart-item-info">
@@ -569,10 +568,7 @@ function App() {
             {cart.length === 0 ? (
               <div className="empty-state">
                 <h2>Tidak Ada Barang untuk Checkout</h2>
-                <button
-                  className="primary-button"
-                  onClick={openCatalog}
-                >
+                <button className="primary-button" onClick={openCatalog}>
                   Kembali Belanja
                 </button>
               </div>
@@ -643,7 +639,9 @@ function App() {
                       <span className="payment-method-icon">✓</span>
                       <div>
                         <strong>Pembayaran Simulasi</strong>
-                        <p>Konfirmasi pembayaran untuk menyelesaikan checkout.</p>
+                        <p>
+                          Konfirmasi pembayaran untuk menyelesaikan checkout.
+                        </p>
                       </div>
                     </div>
 
@@ -702,129 +700,125 @@ function App() {
                 <p>
                   Pesanan kamu akan muncul di sini setelah melakukan checkout.
                 </p>
-                <button
-                  className="primary-button"
-                  onClick={openCatalog}
-                >
+                <button className="primary-button" onClick={openCatalog}>
                   Mulai Belanja
                 </button>
               </div>
             ) : (
               <div className="orders-list">
-                {orders.map((order) => (
-                  <article className="order-card" key={order.id}>
-                    <div className="order-header">
-                      <div>
-                        <span className="order-label">Nomor Pesanan</span>
-                        <h3>BM-{order.id}</h3>
-                        <p className="order-date">{order.date}</p>
-                      </div>
+                {orders.map((order) => {
+                  const status = order.status || 'Diproses'
+                  const statusIndex = {
+                    Diproses: 1,
+                    Dikirim: 2,
+                    Selesai: 3,
+                  }[status] ?? 1
 
-                      <span
-                        className={`order-status status-${order.status.toLowerCase()}`}
-                      >
-                        {order.status === 'Diproses'
-                          ? 'Sedang Diproses'
-                          : order.status === 'Dikirim'
-                            ? 'Sedang Dikirim'
-                            : 'Pesanan Selesai'}
-                      </span>
-                    </div>
-
-                    <div className="payment-status">
-                      <span>Pembayaran:</span>
-                      <strong>✓ {order.paymentStatus}</strong>
-                    </div>
-
-                    <div className="order-products">
-                      {order.items.map((book, index) => (
-                        <div
-                          className="order-product"
-                          key={`${book.id}-${index}`}
-                        >
-                          <div>
-                            <strong>{book.title}</strong>
-                            <p>{book.author}</p>
-                          </div>
-                          <strong>{book.price}</strong>
+                  return (
+                    <article className="order-card" key={order.id}>
+                      <div className="order-header">
+                        <div>
+                          <span className="order-label">Nomor Pesanan</span>
+                          <h3>BM-{order.id}</h3>
+                          <p className="order-date">{order.date}</p>
                         </div>
-                      ))}
-                    </div>
 
-                    <div className="order-total">
-                      <span>Total Pembayaran</span>
-                      <strong>{formatRupiah(order.total)}</strong>
-                    </div>
-
-                    <div className="shipping-information">
-                      <strong>Alamat Pengiriman</strong>
-                      <p>{order.customer.name}</p>
-                      <p>{order.customer.phone}</p>
-                      <p>
-                        {order.customer.address}, {order.customer.city},
-                        {order.customer.postalCode}
-                      </p>
-                    </div>
-
-                    <div className="order-progress">
-                      {[
-                        'Pembayaran',
-                        'Diproses',
-                        'Dikirim',
-                        'Selesai',
-                      ].map((step, index) => {
-                        const statusIndex = {
-                          Diproses: 1,
-                          Dikirim: 2,
-                          Selesai: 3,
-                        }[order.status]
-
-                        const completed = index <= statusIndex
-
-                        return (
-                          <div
-                            className={`progress-step ${
-                              completed ? 'completed' : ''
-                            }`}
-                            key={step}
-                          >
-                            <span>{completed ? '✓' : index + 1}</span>
-                            <p>{step}</p>
-                          </div>
-                        )
-                      })}
-                    </div>
-
-                    {order.status === 'Diproses' && (
-                      <button
-                        className="order-action-button"
-                        onClick={() =>
-                          updateOrderStatus(order.id, 'Dikirim')
-                        }
-                      >
-                        Simulasikan Pesanan Dikirim
-                      </button>
-                    )}
-
-                    {order.status === 'Dikirim' && (
-                      <button
-                        className="order-action-button"
-                        onClick={() =>
-                          updateOrderStatus(order.id, 'Selesai')
-                        }
-                      >
-                        Pesanan Diterima
-                      </button>
-                    )}
-
-                    {order.status === 'Selesai' && (
-                      <div className="order-finished">
-                        ✓ Pesanan Selesai. Terima kasih telah berbelanja
-                        di BookMatch!
+                        <span className={`order-status status-${status.toLowerCase()}`}>
+                          {status === 'Diproses'
+                            ? 'Sedang Diproses'
+                            : status === 'Dikirim'
+                              ? 'Sedang Dikirim'
+                              : 'Pesanan Selesai'}
+                        </span>
                       </div>
-                    )}
-                  </article>
-                ))}
+
+                      <div className="payment-status">
+                        <span>Pembayaran:</span>
+                        <strong>✓ {order.paymentStatus}</strong>
+                      </div>
+
+                      <div className="order-products">
+                        {order.items.map((book, index) => (
+                          <div
+                            className="order-product"
+                            key={`${book.id}-${index}`}
+                          >
+                            <div className="order-product-info">
+                              <img src={book.image} alt={book.title} />
+                              <div>
+                                <strong>{book.title}</strong>
+                                <p>{book.author}</p>
+                              </div>
+                            </div>
+                            <strong>{book.price}</strong>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="order-total">
+                        <span>Total Pembayaran</span>
+                        <strong>{formatRupiah(order.total)}</strong>
+                      </div>
+
+                      <div className="shipping-information">
+                        <strong>Alamat Pengiriman</strong>
+                        <p>{order.customer.name}</p>
+                        <p>{order.customer.phone}</p>
+                        <p>
+                          {order.customer.address}, {order.customer.city},
+                          {order.customer.postalCode}
+                        </p>
+                      </div>
+
+                      <div className="order-progress">
+                        {['Pembayaran', 'Diproses', 'Dikirim', 'Selesai'].map(
+                          (step, index) => {
+                            const completed = index <= statusIndex
+
+                            return (
+                              <div
+                                className={`progress-step ${completed ? 'completed' : ''}`}
+                                key={step}
+                              >
+                                <span>{completed ? '✓' : index + 1}</span>
+                                <p>{step}</p>
+                              </div>
+                            )
+                          }
+                        )}
+                      </div>
+
+                      {status === 'Diproses' && (
+                        <button
+                          className="order-action-button"
+                          onClick={() =>
+                            updateOrderStatus(order.id, 'Dikirim')
+                          }
+                        >
+                          Simulasikan Pesanan Dikirim
+                        </button>
+                      )}
+
+                      {status === 'Dikirim' && (
+                        <button
+                          className="order-action-button"
+                          onClick={() =>
+                            updateOrderStatus(order.id, 'Selesai')
+                          }
+                        >
+                          Pesanan Diterima
+                        </button>
+                      )}
+
+                      {status === 'Selesai' && (
+                        <div className="order-finished">
+                          ✓ Pesanan Selesai. Terima kasih telah berbelanja
+                          di BookMatch!
+                        </div>
+                      )}
+                    </article>
+                  )
+                })}
               </div>
             )}
           </section>
